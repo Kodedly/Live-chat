@@ -156,7 +156,12 @@ io.on("connection", (socket) => {
     console.log("disconnected:", socket.user.username);
   });
 });
-const PORT = process.env.PORT || 5000;
-httpServer.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+if (process.env.NODE_ENV !== "test") {
+  const PORT = process.env.PORT || 5000;
+  httpServer.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
+
+// Exported so the tests can start and stop the server themselves
+export { httpServer, io };
